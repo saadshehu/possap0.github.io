@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Document Info - POSSAP Tinted Glass Permit</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      line-height: 1.4;
+      min-height: 100vh;
+    }
+
+    /* ========== TOP STATUS BAR (optional mobile feel) ========== */
+    .status-bar {
+      background: #000;
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    /* ========== HEADER ========== */
+    .header {
+      background: #fff;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .menu-btn {
+      font-size: 24px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+    }
+
+    /* ========== PROGRESS ========== */
+    .progress {
+      background: #fff;
+      padding: 20px 16px 12px;
+      text-align: center;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step.done {
+      background: #22c55e;
+      color: white;
+    }
+
+    .step.active {
+      background: #2563eb;
+      color: white;
+    }
+
+    .step-line {
+      width: 20px;
+      height: 2px;
+      background: #d1d5db;
+    }
+
+    .progress-label {
+      color: #2563eb;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    /* ========== MAIN CARD ========== */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 24px 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+      color: #111;
+    }
+
+    /* Passport photo */
+    .photo-section {
+      margin-bottom: 24px;
+    }
+
+    .photo-wrapper {
+      width: 140px;
+      height: 160px;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #f9fafb;
+    }
+
+    .photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .photo-label {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Fields */
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+
+    .field-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #111;
+      word-break: break-word;
+    }
+
+    .certificate-text {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #1f2937;
+      margin-top: 4px;
+    }
+
+    /* ========== FOOTER ========== */
+    .footer {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 32px 20px 40px;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .socials a {
+      color: #94a3b8;
+      font-size: 22px;
+      text-decoration: none;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 14px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+    }
+
+    .footer-logo {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 3px solid #fbbf24;
+      background: #1e3a5f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .footer-logo img {
+      width: 70%;
+      height: auto;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: #94a3b8;
+      max-width: 280px;
+      margin: 0 auto;
+      line-height: 1.4;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 400px) {
+      .card {
+        padding: 20px 16px;
+      }
+      .section-title {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Optional status bar (matches the screenshots) -->
+  <div class="status-bar">
+    <span>1:01 PM</span>
+    <div class="status-icons">
+      <span>1.74 K/s</span>
+      <span>4G</span>
+      <span>4G</span>
+      <span>90</span>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logos">
+      <!-- Replace these with real logo images if you have them -->
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTimkCOedzDqsEpXAKCYH8w_3udtmfT5mID-UAxn7qRLQ&s" alt="POSSAP" class="logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTDxyc2enIYI7PmZY9-dftaNuw8B2UFguanHWypY0Ivw&s" alt="Nigeria Police" class="logo">
+    </div>
+    <button class="menu-btn">☰</button>
+  </header>
+
+  <!-- Progress -->
+  <div class="progress">
+    <div class="progress-steps">
+      <div class="step done">✓</div>
+      <div class="step-line"></div>
+      <div class="step active"></div>
+    </div>
+    <div class="progress-label">Document Info</div>
+  </div>
+
+  <!-- Main content -->
+  <div class="container">
+    <div class="card">
+      <h1 class="section-title">Applicant Request Information</h1>
+
+      <!-- Passport Photo -->
+      <div class="photo-section">
+        <div class="photo-wrapper">
+          <!-- Replace with the actual passport photo URL or base64 -->
+          <img src="./assest/passport.jpg" alt="Passport Photo">
+        </div>
+        <div class="photo-label">Passport Photo</div>
+      </div>
+
+      <!-- Fields -->
+      <div class="field">
+        <div class="field-label">Applicant Name</div>
+        <div class="field-value">SHEHU SAAD AMIN</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Service Name</div>
+        <div class="field-value">TINTED GLASS PERMIT</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Vehicle Make</div>
+        <div class="field-value">KIA</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Vehicle Model</div>
+        <div class="field-value">OPTIMA</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">VIN</div>
+        <div class="field-value">5XXGR4A68CG068225</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Plate Number</div>
+        <div class="field-value">DBT53KX</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Vehicle Color</div>
+        <div class="field-value">WHITE</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Year of Manufacture</div>
+        <div class="field-value">2012</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Reason for Inquiry</div>
+        <div class="field-value">Health</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Category of Tint</div>
+        <div class="field-value">Category 3</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Approval Number</div>
+        <div class="field-value">PSS06010000623745</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Approval Date</div>
+        <div class="field-value">01/07/2026</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Expiry Date</div>
+        <div class="field-value">01/07/2027</div>
+      </div>
+
+      <div class="field">
+        <div class="field-label">Details of Certificate</div>
+        <div class="certificate-text">
+          The Deputy Inspector-General of Police, Department of Operations, has approved the use of tinted glass on the vehicle with the following details in accordance with Section 66(2) of the National Road Traffic Regulations (1997) and Section 1(1) of the Motor Vehicle (Prohibition of Tinted Glass) Act, Laws of the Federation of Nigeria
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="socials">
+      <a href="#">○</a>
+      <a href="#">f</a>
+      <a href="#">🐦</a>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms Of Use</a>
+    </div>
+
+    <div class="footer-logo">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTimkCOedzDqsEpXAKCYH8w_3udtmfT5mID-UAxn7qRLQ&s" alt="POSSAP">
+    </div>
+
+    <p class="footer-tagline">
+      A secure way to request and pay for your Police Specialized Services online.
+    </p>
+  </footer>
+
+</body>
+</html>
